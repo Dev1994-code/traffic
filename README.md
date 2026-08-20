@@ -16,6 +16,43 @@ npm test      # 35 tests, one per section of the regulation plus the conflict ru
 npm run demo  # three roadside scenarios rendered end to end
 ```
 
+## The capture app
+
+`web/` is the officer-facing PWA. Offline by design — the whole thing is 13 KB
+gzipped and the rules evaluate on the device, because a roadside often has no
+signal.
+
+```bash
+cd web && npm install && npm run dev
+```
+
+The flow is **where → which picture → follow-ups → who's who → photographs →
+determination**.
+
+Fact entry is a **picture grid**, not a form: 27 top-down collision diagrams,
+tapped rather than described. This is how the European accident statement works
+and how adjusters are trained. It is fast, it is language-independent (which
+matters for Amharic, Oromo and Somali deployment), and the two drivers can see
+the same picture and agree or object on the spot. Follow-up questions appear only
+where the tapped picture is genuinely ambiguous — most tiles ask nothing at all.
+
+Diagrams are drawn in code from SVG primitives in [web/src/diagram.ts](web/src/diagram.ts),
+so the whole catalogue restyles at once and there are no image assets to ship.
+Blue is always vehicle A, red is always vehicle B.
+
+Two dev utilities, neither shipped in the bundle:
+
+```bash
+npx esbuild web/src/contact-sheet.ts --bundle --platform=node --outfile=/tmp/s.cjs && node /tmp/s.cjs > /tmp/s.svg
+npx esbuild web/src/coverage.ts     --bundle --platform=node --outfile=/tmp/c.cjs && node /tmp/c.cjs
+```
+
+`contact-sheet` renders every diagram to one SVG for review. `coverage` walks
+every tile through every reachable combination of its follow-up answers and
+prints the verdict. Currently **55 of 56 paths reach a cited rule**; the one
+referral is correct — s.7(3) only covers a driveway with no signs or signals, so
+a signed driveway genuinely falls to s.5(1).
+
 ## Using it
 
 ```ts

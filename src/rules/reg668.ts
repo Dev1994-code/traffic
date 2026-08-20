@@ -483,8 +483,20 @@ export const REG_668: Ruleset = {
       match: {
         configuration: { eq: 'stationary_vehicle_struck' },
         'vehicles.A.manoeuvre': { eq: 'parked' },
-        // s.17(2) is the carve-out for unlawful parking; see README "Interpretations".
+        // s.17(2) is the carve-out; see README "Interpretations".
         'vehicles.A.illegallyParked': { neq: true },
+      },
+      fault: { A: 0, B: 100 },
+    },
+    {
+      id: 's17(1)-within-municipality',
+      citation: 'Reg. 668, s.17(1)',
+      text: 'A is parked when it is struck by B. A was parked unlawfully, but within a city, town or village, so the s.17(2) exception does not apply.',
+      match: {
+        configuration: { eq: 'stationary_vehicle_struck' },
+        'vehicles.A.manoeuvre': { in: ['parked', 'stopped', 'standing'] },
+        'vehicles.A.illegallyParked': { eq: true },
+        'context.outsideCityTownOrVillage': { neq: true },
       },
       fault: { A: 0, B: 100 },
     },

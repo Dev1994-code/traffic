@@ -349,6 +349,17 @@ test('s.17(2) an illegally parked vehicle outside a town carries the whole fault
   );
 });
 
+test('s.17(2) does not apply inside a town, so the striking driver stays 100% at fault', () => {
+  assert.deepEqual(
+    faults({
+      configuration: 'stationary_vehicle_struck',
+      context: { outsideCityTownOrVillage: false },
+      vehicles: { A: { manoeuvre: 'parked', illegallyParked: true }, B: { manoeuvre: 'forward' } },
+    }),
+    [0, 100],
+  );
+});
+
 // --- s.18, s.19 configuration-independent rules ---------------------------
 
 test('s.18(b) ignoring a do-not-enter sign is 100% at fault regardless of configuration', () => {
