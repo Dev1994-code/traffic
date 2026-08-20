@@ -12,7 +12,7 @@ rewrite.
 
 ```bash
 npm install
-npm test      # 35 tests, one per section of the regulation plus the conflict rules
+npm test      # 36 tests, one per section of the regulation plus the conflict rules
 npm run demo  # three roadside scenarios rendered end to end
 ```
 
@@ -74,7 +74,7 @@ console.log(renderReport(facts, verdict));
 
 ## The fact schema
 
-Everything the 36 encoded rules need. Full definitions in [src/types.ts](src/types.ts).
+Everything the 44 encoded rules need. Full definitions in [src/types.ts](src/types.ts).
 
 | Field | Purpose |
 |---|---|
