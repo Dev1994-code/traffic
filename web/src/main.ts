@@ -189,22 +189,38 @@ function followUpsScreen(): string {
   );
 }
 
+export const UNREADABLE = 'Plate not readable';
+
+/**
+ * Deliberately unvalidated. Ethiopia is mid-transition between the regional
+ * format ("2 AA 123 AB") and the 2025 national "ETH" plates, and diplomatic, UN,
+ * AU, trailer and foreign vehicles all differ again. Any pattern strict enough to
+ * be useful would reject a real vehicle at a real scene.
+ */
+function plateField(p: 'A' | 'B', colour: string, role: string): string {
+  const unreadable = state.plates[p] === UNREADABLE;
+  return `<div class="field ${colour}">
+    <span class="swatch"></span>
+    <span class="field-label">${colour === 'blue' ? 'Blue' : 'Red'} vehicle<em>${esc(role)}</em></span>
+    <input data-plate="${p}" value="${esc(state.plates[p])}" placeholder="Plate number"
+      autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false"
+      ${unreadable ? 'disabled' : ''}>
+    <button class="link ${unreadable ? 'on' : ''}" data-action="unreadable" data-party="${p}">
+      ${unreadable ? '✓ Recorded as unreadable' : 'Plate missing or not readable'}
+    </button>
+  </div>`;
+}
+
 function assignScreen(): string {
   const s = scenario();
   return chrome(
     'Which vehicle is which?',
     `<div class="hero">${s.draw()}</div>
+     <p class="lede">Match each vehicle in the picture to the one in front of you.
+       Getting these the wrong way round reverses the determination.</p>
      <div class="assign">
-      <label class="field blue">
-        <span class="swatch"></span>
-        <span class="field-label">Blue vehicle<em>${esc(s.roles.A)}</em></span>
-        <input data-plate="A" value="${esc(state.plates.A)}" placeholder="Plate number" autocomplete="off">
-      </label>
-      <label class="field red">
-        <span class="swatch"></span>
-        <span class="field-label">Red vehicle<em>${esc(s.roles.B)}</em></span>
-        <input data-plate="B" value="${esc(state.plates.B)}" placeholder="Plate number" autocomplete="off">
-      </label>
+      ${plateField('A', 'blue', s.roles.A)}
+      ${plateField('B', 'red', s.roles.B)}
      </div>`,
     `<button class="primary" data-action="to-photos">Continue</button>`,
   );
@@ -353,6 +369,12 @@ app.addEventListener('click', (e) => {
       // A changed answer can retract a conditional question; drop stale replies.
       const live = new Set(visibleFollowUps(scenario(), state.answers).map((f) => f.id));
       for (const k of Object.keys(state.answers)) if (!live.has(k)) delete state.answers[k];
+      return render();
+    }
+
+    case 'unreadable': {
+      const p = el.dataset.party as 'A' | 'B';
+      state.plates[p] = state.plates[p] === UNREADABLE ? '' : UNREADABLE;
       return render();
     }
 

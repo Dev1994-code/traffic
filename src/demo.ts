@@ -9,7 +9,7 @@ import type { CrashFacts } from './types';
 const SCENARIOS: Array<{ title: string; labels: { A: string; B: string }; facts: CrashFacts }> = [
   {
     title: 'Rear-end at a queue',
-    labels: { A: 'Toyota Vitz (3-12345)', B: 'Isuzu truck (3-98765)' },
+    labels: { A: 'Toyota Vitz (2 AA 418 CD)', B: 'Isuzu truck (3 AA 077 BK)' },
     facts: {
       configuration: 'same_direction_same_lane',
       collisionType: 'rear_end',
@@ -19,7 +19,7 @@ const SCENARIOS: Array<{ title: string; labels: { A: string; B: string }; facts:
   },
   {
     title: 'Left turn against an overtaking vehicle',
-    labels: { A: 'Corolla (3-22222)', B: 'Minibus (3-33333)' },
+    labels: { A: 'Corolla (2 AA 512 GH)', B: 'Minibus (1 AA 233 MK)' },
     facts: {
       configuration: 'same_direction_adjacent_lanes',
       vehicles: {
@@ -30,7 +30,7 @@ const SCENARIOS: Array<{ title: string; labels: { A: string; B: string }; facts:
   },
   {
     title: 'Uncontrolled junction, no witnesses, entry order not established',
-    labels: { A: 'Hilux (3-44444)', B: 'Bajaj (3-55555)' },
+    labels: { A: 'Hilux (3 OR 190 TS)', B: 'Bajaj (1 AA 604 QP)' },
     facts: {
       configuration: 'intersection',
       intersection: { control: 'none' },

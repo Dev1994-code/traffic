@@ -256,6 +256,25 @@ main {
   border-radius: 12px;
 }
 
+.field input:disabled { color: var(--ink-soft); background: var(--line); }
+
+.link {
+  grid-column: 1 / -1;
+  justify-self: start;
+  padding: 10px 2px;
+  min-height: 40px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink-soft);
+  background: none;
+  border: 0;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.link.on { color: var(--amber); }
+
 .field-label { font-weight: 700; }
 .field-label em { display: block; font-style: normal; font-weight: 400; font-size: 14px; color: var(--ink-soft); }
 
